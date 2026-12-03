@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks — To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    
+    <header class="app__head">
+      <div>
+        <p class="date" id="date"></p>
+        <h1>My Tasks</h1>
+      </div>
+      <div class="ring" id="ring" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <circle class="ring__track" cx="22" cy="22" r="19"></circle>
+          <circle class="ring__fill" id="ringFill" cx="22" cy="22" r="19"></circle>
+        </svg>
+        <span id="ringPct">0%</span>
+      </div>
+    </header>
+
+    
+    <p class="summary" id="summary">No tasks yet — add your first one below.</p>
+
+    
+    <div class="add">
+      <input type="text" id="input" placeholder="What needs to be done?" maxlength="120" aria-label="New task">
+      <select id="priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button id="addBtn" class="add__btn" aria-label="Add task">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    
+    <div class="toolbar">
+      <div class="filters" id="filters" role="tablist">
+        <button class="filter active" data-filter="all" role="tab">All</button>
+        <button class="filter" data-filter="active" role="tab">Active</button>
+        <button class="filter" data-filter="completed" role="tab">Completed</button>
+      </div>
+      <button class="clear" id="clearDone">Clear completed</button>
+    </div>
+
+    
+    <ul class="list" id="list"></ul>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty__icon">🗒️</div>
+      <p id="emptyText">Nothing here yet.</p>
+    </div>
+
+    <p class="hint">Tip: drag tasks to reorder • double-click a task to edit</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
